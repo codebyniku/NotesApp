@@ -16,33 +16,12 @@ const Login = () => {
     e.preventDefault();
     setErrorMsg('');
 
-<<<<<<< HEAD
     try {
       setLoading(true);
       const res = await axios.post("https://notesapp-backend-5m9g.onrender.com/api/auth/login", {
         email,
         password
       });
-=======
-        e.preventDefault();
-
-        try {
-           const res =  await axios.post("https://notesapp-backend-5m9g.onrender.com/api/auth/login",{
-                email,
-                password
-            })
-            console.log(res.data.token)
-            localStorage.setItem("token", res.data.token);
-            alert(res.data.message)
-
-                navigate("/")
-
-
-        } catch (error) {
-            console.log(error);  
-        }
-    
->>>>>>> c6be2d80a3b73abce2c83da7c9f91d0d060fc9e7
 
       if (res.data?.token) {
         localStorage.setItem("token", res.data.token);
@@ -118,8 +97,4 @@ const Login = () => {
   );
 };
 
-<<<<<<< HEAD
 export default Login;
-=======
-export default Login
->>>>>>> c6be2d80a3b73abce2c83da7c9f91d0d060fc9e7

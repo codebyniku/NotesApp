@@ -13,32 +13,11 @@ const AddNoteForm = () => {
   const handleSubmit = async (event) => {
     event.preventDefault();
 
-<<<<<<< HEAD
     const token = localStorage.getItem("token");
     if (!token) {
       toast.warning("You must be logged in to create a note!");
       navigate('/login');
       return;
-=======
-
-    try {
-      const token = localStorage.getItem("token")
-      const conform = confirm("Note Create Yes/No")
-      if(!conform){
-        return navigate('/');;
-      }
-      await axios.post("https://notesapp-backend-5m9g.onrender.com/api/note",{
-      title,
-      description
-      },{
-        headers:{
-          Authorization:`Beare ${token}`
-        }
-      })
-    } catch (error) {
-      console.log(error);
-      
->>>>>>> c6be2d80a3b73abce2c83da7c9f91d0d060fc9e7
     }
 
     if (!title.trim() || !description.trim()) {
@@ -123,8 +102,4 @@ const AddNoteForm = () => {
   );
 };
 
-<<<<<<< HEAD
 export default AddNoteForm;
-=======
-export default AddNoteForm
->>>>>>> c6be2d80a3b73abce2c83da7c9f91d0d060fc9e7

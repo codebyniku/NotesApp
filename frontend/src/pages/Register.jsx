@@ -24,19 +24,9 @@ const Register = () => {
         password
       });
 
-<<<<<<< HEAD
       setUserName('');
       setEmail('');
       setPassword('');
-=======
-        
-        try {
-              const res = await axios.post("https://notesapp-backend-5m9g.onrender.com/api/auth/register",{
-                username,
-                email,
-                password
-            })
->>>>>>> c6be2d80a3b73abce2c83da7c9f91d0d060fc9e7
 
       toast.success("Account created successfully! Please sign in. 🎉");
       navigate("/login");
@@ -59,7 +49,6 @@ const Register = () => {
           <p>Get started with KeepNotes for free</p>
         </div>
 
-<<<<<<< HEAD
         {errorMsg && (
           <div style={{
             backgroundColor: 'var(--danger-light)',
@@ -124,6 +113,3 @@ const Register = () => {
 };
 
 export default Register;
-=======
-export default Register
->>>>>>> c6be2d80a3b73abce2c83da7c9f91d0d060fc9e7
