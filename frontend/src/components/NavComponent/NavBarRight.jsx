@@ -1,14 +1,14 @@
-import React from 'react'
-import SearchBar from '../SearchBar/SearchBar'
-import Profil from '../SearchBar/Profil'
+import React from 'react';
+import SearchBar from '../SearchBar/SearchBar';
+import Profil from '../SearchBar/Profil';
 
-const NavBarRight = () => {
+const NavBarRight = ({ searchQuery, setSearchQuery }) => {
   return (
     <div className='rightnav'>
-      <SearchBar />
-      <Profil/>
+      <SearchBar searchQuery={searchQuery} setSearchQuery={setSearchQuery} />
+      <Profil />
     </div>
-  )
-}
+  );
+};
 
-export default NavBarRight
+export default NavBarRight;

@@ -1,12 +1,30 @@
-import React from 'react'
+import React from 'react';
 import { CiSearch } from "react-icons/ci";
-const SearchBar = () => {
-  return (
-    <div className='search-bar'>
-      <CiSearch />
-        <input type="text" placeholder='Search...' className='search-input' />     
-    </div>
-  )
-}
+import { IoClose } from "react-icons/io5";
 
-export default SearchBar
+const SearchBar = ({ searchQuery = "", setSearchQuery = () => {} }) => {
+  return (
+    <div className="search-bar">
+      <CiSearch />
+      <input
+        type="text"
+        value={searchQuery}
+        onChange={(e) => setSearchQuery(e.target.value)}
+        placeholder="Search your notes..."
+        className="search-input"
+      />
+      {searchQuery && (
+        <button
+          type="button"
+          onClick={() => setSearchQuery("")}
+          className="clear-search-btn"
+          title="Clear search"
+        >
+          <IoClose />
+        </button>
+      )}
+    </div>
+  );
+};
+
+export default SearchBar;

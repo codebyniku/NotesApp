@@ -1,17 +1,16 @@
-import React from 'react'
-import NavBar from '../components/NavComponent/Navbar'
-import HeroSection from '../components/HeroComponent/HeroSection'
-import { useLocation } from "react-router-dom";
-const Home = () => {
-   const location = useLocation();
-   console.log(location.state);
-   
-  return (
-    <div>
-        <NavBar/>
-        <HeroSection/>
-    </div>
-  )
-}
+import React, { useState } from 'react';
+import NavBar from '../components/NavComponent/Navbar';
+import HeroSection from '../components/HeroComponent/HeroSection';
 
-export default Home
+const Home = () => {
+  const [searchQuery, setSearchQuery] = useState('');
+
+  return (
+    <div className="app-container">
+      <NavBar searchQuery={searchQuery} setSearchQuery={setSearchQuery} />
+      <HeroSection searchQuery={searchQuery} />
+    </div>
+  );
+};
+
+export default Home;
