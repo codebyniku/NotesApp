@@ -7,6 +7,7 @@ const Trash = ({ searchQuery = "" }) => {
   const [trash, setTrash] = useState([]);
 
   const getTrash = async () => {
+<<<<<<< HEAD
     try {
       const token = localStorage.getItem("token");
       if (!token) return;
@@ -17,6 +18,12 @@ const Trash = ({ searchQuery = "" }) => {
       });
       if (res.data?.data) {
         setTrash(res.data.data);
+=======
+    const token  = localStorage.getItem("token")
+    const res = await axios.get("https://notesapp-backend-5m9g.onrender.com/api/trash",{
+      headers:{
+        Authorization:`Beare ${token}`
+>>>>>>> c6be2d80a3b73abce2c83da7c9f91d0d060fc9e7
       }
     } catch (error) {
       console.log("Error fetching trash notes:", error);
@@ -33,6 +40,7 @@ const Trash = ({ searchQuery = "" }) => {
     if (!confirmRestore) return;
 
     try {
+<<<<<<< HEAD
       await axios.put(
         `https://notesapp-backend-5m9g.onrender.com/api/noteupdate/${id}`,
         {},
@@ -40,6 +48,11 @@ const Trash = ({ searchQuery = "" }) => {
           headers: {
             Authorization: `Bearer ${token}`
           }
+=======
+      const res = await axios.put(`https://notesapp-backend-5m9g.onrender.com/api/noteupdate/${id}`,{},{
+        headers:{
+          Authorization:`Beare ${token}`
+>>>>>>> c6be2d80a3b73abce2c83da7c9f91d0d060fc9e7
         }
       );
       toast.success("Note restored successfully!");
@@ -56,6 +69,7 @@ const Trash = ({ searchQuery = "" }) => {
       const confirmDelete = window.confirm("Permanently delete this note? This action cannot be undone.");
       if (!confirmDelete) return;
 
+<<<<<<< HEAD
       await axios.delete(`https://notesapp-backend-5m9g.onrender.com/api/notedelete/${id}`, {
         headers: {
           Authorization: `Bearer ${token}`
@@ -63,6 +77,18 @@ const Trash = ({ searchQuery = "" }) => {
       });
       toast.success("Note permanently deleted!");
       getTrash();
+=======
+      const conform = confirm("Note Deleted Yes/No")
+      if(!conform){
+        return;
+      }
+        const res = await axios.delete(`https://notesapp-backend-5m9g.onrender.com/api/notedelete/${id}`,{
+          headers:{
+            Authorization:`Beare ${token}`
+          }
+        })
+        getTrash()
+>>>>>>> c6be2d80a3b73abce2c83da7c9f91d0d060fc9e7
     } catch (error) {
       console.log("Error deleting note permanently:", error);
       toast.error("Failed to delete note.");

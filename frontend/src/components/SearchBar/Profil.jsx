@@ -15,11 +15,18 @@ const Profil = () => {
 
   const getme = async () => {
     try {
+<<<<<<< HEAD
       const token = localStorage.getItem("token");
       if (!token) return;
       const res = await axios.get("https://notesapp-backend-5m9g.onrender.com/api/auth/get-me", {
         headers: {
           Authorization: `Bearer ${token}`
+=======
+      const token = localStorage.getItem("token")
+      const res = await axios.get("https://notesapp-backend-5m9g.onrender.com/api/auth/get-me",{
+        headers:{
+            Authorization:`Bearer ${token}`
+>>>>>>> c6be2d80a3b73abce2c83da7c9f91d0d060fc9e7
         }
       });
       if (res.data?.data) {
@@ -62,4 +69,8 @@ const Profil = () => {
   );
 };
 
+<<<<<<< HEAD
 export default Profil;
+=======
+export default Profil
+>>>>>>> c6be2d80a3b73abce2c83da7c9f91d0d060fc9e7

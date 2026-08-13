@@ -13,6 +13,7 @@ const AllNote = ({ searchQuery = "", favoritesOnly = false }) => {
       const token = localStorage.getItem("token");
       if (!token) return;
 
+<<<<<<< HEAD
       const res = await axios.get(
         "https://notesapp-backend-5m9g.onrender.com/api/note",
         {
@@ -21,6 +22,13 @@ const AllNote = ({ searchQuery = "", favoritesOnly = false }) => {
           },
         },
       );
+=======
+    const res = await axios.get("https://notesapp-backend-5m9g.onrender.com/api/note", {
+      headers: {
+        Authorization: `Bearer ${token}`,
+      },
+    });
+>>>>>>> c6be2d80a3b73abce2c83da7c9f91d0d060fc9e7
 
       if (res.data?.data) {
         setNotes(res.data.data);
@@ -37,6 +45,7 @@ const AllNote = ({ searchQuery = "", favoritesOnly = false }) => {
 
   const deleteNote = async (id) => {
     try {
+<<<<<<< HEAD
       const token = localStorage.getItem("token");
       await axios.put(
         `https://notesapp-backend-5m9g.onrender.com/api/note/${id}`,
@@ -48,6 +57,15 @@ const AllNote = ({ searchQuery = "", favoritesOnly = false }) => {
         },
       );
       toast.success("Note moved to trash!");
+=======
+      const token = localStorage.getItem("token")
+
+      await axios.put(`https://notesapp-backend-5m9g.onrender.com/api/note/${id}`,{},{
+        headers:{
+          Authorization : `Beare ${token}`
+        }
+      });
+>>>>>>> c6be2d80a3b73abce2c83da7c9f91d0d060fc9e7
       getData();
     } catch (error) {
       console.log("Error moving note to trash:", error);
@@ -166,4 +184,10 @@ const AllNote = ({ searchQuery = "", favoritesOnly = false }) => {
   );
 };
 
+<<<<<<< HEAD
+=======
+
+
+
+>>>>>>> c6be2d80a3b73abce2c83da7c9f91d0d060fc9e7
 export default AllNote;

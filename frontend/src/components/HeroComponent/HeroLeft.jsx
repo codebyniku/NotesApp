@@ -23,6 +23,7 @@ const HeroLeft = ({ activeTab, setActiveTab }) => {
     }
   };
 
+<<<<<<< HEAD
   const trashCount = async () => {
     try {
       const token = localStorage.getItem("token");
@@ -37,12 +38,50 @@ const HeroLeft = ({ activeTab, setActiveTab }) => {
       console.log("Error counting trash notes:", error);
     }
   };
+=======
+const countTotal = async () => {
+  try {
+    // const token = localStorage.getItem("token")
+    
+    const res = await axios.get("https://notesapp-backend-5m9g.onrender.com/api/notecount",{
+      headers:{
+        Authorization:` Beare ${token}`
+      }
+    });
+>>>>>>> c6be2d80a3b73abce2c83da7c9f91d0d060fc9e7
 
   useEffect(() => {
     countTotal();
     trashCount();
   }, [activeTab]);
 
+<<<<<<< HEAD
+=======
+useEffect(() => {
+  countTotal();
+}, []);
+
+const trashCount = async()=>{
+  try {
+    // const token = localStorage("token")
+    const res = await axios.get("https://notesapp-backend-5m9g.onrender.com/api/trashcount",{
+      headers:{
+        Authorization:`Beare ${token}`
+      }
+    })
+    setTrash(res.data.totalNote);
+    
+  } catch (error) {
+    console.log(error);
+    
+  }
+}
+
+useEffect(()=>{
+  trashCount()
+},[])
+    
+>>>>>>> c6be2d80a3b73abce2c83da7c9f91d0d060fc9e7
   return (
     <div className="heroleft">
       <div className="sidebar-heading">Navigation</div>
